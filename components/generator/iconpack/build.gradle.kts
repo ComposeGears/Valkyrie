@@ -1,8 +1,8 @@
 plugins {
     alias(libs.plugins.valkyrie.kmp)
     alias(libs.plugins.valkyrie.abi)
-    alias(libs.plugins.valkyrie.wasm.resources)
     alias(libs.plugins.valkyrie.kover)
+    alias(libs.plugins.kotlinx.resources)
 }
 
 kotlin {
@@ -20,6 +20,7 @@ kotlin {
             dependencies {
                 implementation(projects.sdk.test.resourceLoader)
 
+                implementation(libs.kotlinx.resources)
                 implementation(libs.bundles.kmp.test)
             }
         }

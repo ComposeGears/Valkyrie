@@ -6,7 +6,7 @@ plugins {
 kotlin {
     sourceSets {
         wasmJsMain.dependencies {
-            implementation(libs.kotlinx.browser)
+            implementation(libs.kotlinx.resources)
         }
     }
 }
