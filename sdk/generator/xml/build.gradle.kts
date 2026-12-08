@@ -3,7 +3,7 @@ plugins {
     alias(libs.plugins.valkyrie.abi)
     alias(libs.plugins.valkyrie.kover)
     alias(libs.plugins.kotlin.serialization)
-    alias(libs.plugins.valkyrie.wasm.resources)
+    alias(libs.plugins.kotlinx.resources)
 }
 
 kotlin {
@@ -20,6 +20,7 @@ kotlin {
                 implementation(projects.sdk.test.resourceLoader)
                 implementation(projects.components.parser.kmp.xml)
 
+                implementation(libs.kotlinx.resources)
                 implementation(libs.bundles.kmp.test)
             }
         }

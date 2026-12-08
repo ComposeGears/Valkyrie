@@ -30,7 +30,7 @@ tools:idea-plugin / tools:cli / tools:gradle-plugin
   `jvm/imagevector`) uses KotlinPoet.
 - **`sdk/shared`** — `ValkyrieMode` enum (`Simple` | `IconPack`) controls generation style across all tools.
 - **`build-logic/`** — Convention plugins (`valkyrie.jvm`, `valkyrie.kmp`, `valkyrie.abi`, `valkyrie.compose`,
-  `valkyrie.kover`, `valkyrie.wasm.resources`) applied via `alias(libs.plugins.valkyrie.*)`.
+  `valkyrie.kover`) applied via `alias(libs.plugins.valkyrie.*)`.
 
 ## Module Taxonomy
 
@@ -90,9 +90,11 @@ Opt-in building blocks applied via `alias(libs.plugins.valkyrie.*)`, not mutuall
 - `valkyrie.jvm` — JVM-only library (Kotlin JVM, `stdlib` as `compileOnly`)
 - `valkyrie.kmp` — Kotlin Multiplatform (JVM + wasmJs targets, `extraWarnings`, `-Xexpect-actual-classes`)
 - `valkyrie.compose` — JetBrains Compose + Kotlin Compose compiler plugins, registers root `stability_config.conf`
-- `valkyrie.wasm.resources` — serves Compose resources to the wasmJs dev server
 - `valkyrie.abi` — binary-compatibility-validator: adds `checkKotlinAbi` to `check`
 - `valkyrie.kover` — coverage
+
+Test resources for wasmJs are served by the external `com.goncalossilva.resources` plugin (kotlinx-resources) and read
+through its `Resource` API; see `sdk/test/resource-loader`.
 
 `tools/*` are end-user deliverables, so they declare Kotlin/AGP/application plugins directly and only borrow
 `valkyrie.abi`, `valkyrie.kover` or `valkyrie.compose`.

@@ -25,10 +25,6 @@ gradlePlugin {
             id = "valkyrie.compose"
             implementationClass = "ComposePlugin"
         }
-        register("valkyrie.wasm.resources") {
-            id = "valkyrie.wasm.resources"
-            implementationClass = "WasmResourcesPlugin"
-        }
         register("valkyrie.kover") {
             id = "valkyrie.kover"
             implementationClass = "KoverPlugin"

@@ -7,6 +7,8 @@ jacoco = "0.8.13"
 jdkRelease = "25"
 # https://plugins.jetbrains.com/docs/intellij/using-kotlin.html#bundled-stdlib-versions
 kotlin = "2.4.0"
+# 0.17.0+ requires Kotlin 2.5, this project is on Kotlin 2.4.0
+kotlinxResources = "0.16.3"
 kover = "0.9.9"
 leviathan = "4.0.0"
 # Last version needing kotlinx-coroutines <= 1.10.2; 3.5.x+ require 1.11.0, which IJPL 2026.2 doesn't bundle
@@ -29,6 +31,7 @@ highlights = "dev.snipme:highlights:1.2.0"
 kotlinpoet = "com.squareup:kotlinpoet:2.3.0"
 kotlin-io = "org.jetbrains.kotlinx:kotlinx-io-core:0.9.1"
 kotlinx-browser = "org.jetbrains.kotlinx:kotlinx-browser:0.5.0"
+kotlinx-resources = { module = "com.goncalossilva:resources", version.ref = "kotlinxResources" }
 kotlinx-serialization-json = "org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0"
 snakeyaml-engine-kmp = "it.krzeminski:snakeyaml-engine-kmp:4.0.1"
 ktor-client-core = { module = "io.ktor:ktor-client-core", version.ref = "ktor" }
@@ -69,6 +72,7 @@ kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "ko
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+kotlinx-resources = { id = "com.goncalossilva.resources", version.ref = "kotlinxResources" }
 kover = { id = "org.jetbrains.kotlinx.kover", version.ref = "kover" }
 shadow = "com.gradleup.shadow:9.6.1"
 spotless = "com.diffplug.spotless:8.12.0"
@@ -78,7 +82,6 @@ test-retry = "org.gradle.test-retry:1.6.6"
 valkyrie-jvm = { id = "valkyrie.jvm" }
 valkyrie-kmp = { id = "valkyrie.kmp" }
 valkyrie-compose = { id = "valkyrie.compose" }
-valkyrie-wasm-resources = { id = "valkyrie.wasm.resources" }
 valkyrie-abi = { id = "valkyrie.abi" }
 valkyrie-kover = { id = "valkyrie.kover" }
 
